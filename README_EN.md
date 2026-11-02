@@ -33,7 +33,7 @@ A [libxposed](https://github.com/libxposed) module that customizes the native An
 
 ## Features
 
-Grouped by the module's settings pages. Most options hot-reload right after they are changed — no reboot needed.
+Grouped into five dock pages — Home, Icon, Background, Display and Module — each split into titled sections, with a search in the top capsule that jumps straight to a single setting. Most options hot-reload right after they are changed — no reboot needed.
 
 <table>
 <tr>
@@ -132,7 +132,7 @@ flowchart TD
 
 ## Build
 
-Requires **JDK 21** and **Android SDK Platform 37**.
+Requires **JDK 21** and **Android SDK Platform 37.2**.
 
 ```bash
 git clone https://github.com/jichuo1/SplashScreenAdvanced.git
@@ -173,7 +173,7 @@ Main changes compared to upstream:
 
 - Module package name and project identity changed to `com.SplashScreenAdvanced.xposedmodule`
 - Exception isolation in the hook layer, reflection caches, memory and thread-safety fixes
-- Reorganized settings UI and optimized icon loading
+- Settings UI reorganized into horizontal dock pages and rebuilt on the Lumen engine and the Meguviz family; icon loading, start-up and page switching optimized
 - Release pipeline moved to GitHub Actions with Environment Secrets signing
 
 The original author's personal branding assets, community links and donation information have been removed, as they point to the original author rather than to this project.
@@ -184,12 +184,16 @@ The original author's personal branding assets, community links and donation inf
 |:---|:---|
 | [GSWXXN/RestoreSplashScreen](https://github.com/GSWXXN/RestoreSplashScreen) | Upstream project |
 | [libxposed](https://github.com/libxposed) | Module API and services |
-| [KavaRef](https://github.com/HighCapable/KavaRef) | Runtime reflection |
+| [LumenCoacervationEngine](https://github.com/Meguvizarchic/LumenCoacervationEngine) | UI materials, floating bars, pager and controls |
+| [MeguvizRef](https://github.com/Meguvizarchic/MeguvizRef) | Runtime reflection and member resolution |
+| [MeguvizUI](https://github.com/Meguvizarchic/MeguvizUI) | Native View identity and lifecycle |
+| [MeguvizAndroid](https://github.com/Meguvizarchic/MeguvizAndroid) | Window sessions, insets and frame scheduling |
+| [MeguvizDrawable](https://github.com/Meguvizarchic/MeguvizDrawable) | Drawable ownership and release |
 | [DexKit](https://github.com/LuckyPray/DexKit) | Host class lookup |
 | [BetterAndroid](https://github.com/BetterAndroid/BetterAndroid) | Android system extensions |
-| [miuix](https://github.com/miuix-kotlin-multiplatform/miuix) | Settings UI components |
-| [hyperx-compose](https://github.com/HowieHChen/hyperx-compose) | HyperOS-style Compose shell |
 | [Koin](https://github.com/InsertKoinIO/koin) | Dependency injection |
+| [ncnn](https://github.com/Tencent/ncnn) | Super-resolution inference for the quality enhancement |
+| [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) | Super-resolution model (from waifu2x) |
 | [Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist) | App list retrieval approach |
 | [MiuiHome_R](https://github.com/qqlittleice/MiuiHome_R) | Backup & restore logic reference |
 | [MIUINativeNotifyIcon](https://github.com/fankes/MIUINativeNotifyIcon) | Open-source reference |
