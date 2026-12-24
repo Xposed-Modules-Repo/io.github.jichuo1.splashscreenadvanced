@@ -15,9 +15,9 @@ A [libxposed](https://github.com/libxposed) module that customizes the native An
 <br>
 
 [![License](https://img.shields.io/github/license/jichuo1/SplashScreenAdvanced?style=flat-square&color=a32d2a)](https://github.com/jichuo1/SplashScreenAdvanced/blob/main/LICENSE)
-[![Android](https://img.shields.io/badge/Android-14%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#requirements)
+[![Android](https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#requirements)
 [![libxposed](https://img.shields.io/badge/libxposed-API%20101%2B-6DB33F?style=flat-square&logo=android&logoColor=white)](https://github.com/libxposed)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Release](https://img.shields.io/github/v/release/jichuo1/SplashScreenAdvanced?include_prereleases&style=flat-square&label=release)](https://github.com/jichuo1/SplashScreenAdvanced/releases)
 [![Issues](https://img.shields.io/github/issues/jichuo1/SplashScreenAdvanced?style=flat-square)](https://github.com/jichuo1/SplashScreenAdvanced/issues)
 [![Telegram](https://img.shields.io/badge/Telegram-Group-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/SplashScreenAdvanced)
@@ -33,7 +33,15 @@ A [libxposed](https://github.com/libxposed) module that customizes the native An
 
 ## Features
 
-Grouped into five dock pages — Home, Icon, Background, Display and Module — each split into titled sections, with a search in the top capsule that jumps straight to a single setting. Most options hot-reload right after they are changed — no reboot needed.
+Settings are organized into five horizontal dock pages — Home (module status and scope), Icon, Background, Display and Module — each split into titled sections, with a search bar in the top capsule that jumps straight to a single setting. Most options hot-reload right after they are changed — no reboot needed.
+
+| Page | Sections |
+|:---|:---|
+| Home | Scope |
+| Icon | Shape & size · Icon source · Quality · Per-app rules |
+| Background | Background color · Per-app rules · System compatibility |
+| Display | Timing & visibility · Branding image · Compatibility & disable |
+| Module | Appearance · Launcher & logs · Backup & restore · About · Updates · Open-source licenses |
 
 <table>
 <tr>
@@ -43,8 +51,9 @@ Grouped into five dock pages — Home, Icon, Background, Display and Module — 
 
 - Force the native Splash Screen
 - Splash icon follows the launcher / icon pack / Xiaomi large icons
-- Ignore the icon an app adapts by itself (also fixes square corners)
-- Hide the icon, draw rounded corners, shrink the icon, blurred backdrop, remove the stroke
+- Ignore the icon an app adapts by itself (also fixes square corners), plus fix non-adaptive white borders and shrinking on Android 16 QPR2+ / 17
+- Hide the icon, draw rounded corners, shrink the icon, blurred backdrop, and strip both runtime and baked Xiaomi grey strokes
+- Quality enhancement: 3-tier real-time GPU (AGSL) / CPU edge-directed SR & anti-aliasing (EEDI + 2× SSAA + FXAA + AMD CAS), plus offline ncnn/Vulkan Waifu2x super-resolution cache
 
 </td>
 <td width="50%" valign="top">
@@ -75,14 +84,16 @@ Grouped into five dock pages — Home, Icon, Background, Display and Module — 
 
 - Custom scope (exclude / only selected)
 - Replace out-of-scope apps with a blank splash screen
-- Back up and restore settings
-- Hide the module's launcher icon, two-pane layout on large screens
+- Back up and restore settings, plus in-app Stable / Preview dual-channel update checks
+- Hide the module's launcher icon, two-pane layout on large screens, and FairMemory coordination
 
 </td>
 </tr>
 </table>
 
-MIUI / HyperOS and ColorOS are handled by dedicated branches; other systems use the generic AOSP path.
+MIUI / HyperOS (including HyperOS 4) and ColorOS (including ColorOS 17) are handled by dedicated branches; other systems use the generic AOSP path.
+
+The settings UI and runtime are built on native Android Views with [LumenCoacervationEngine](https://github.com/Meguvizarchic/LumenCoacervationEngine) `1.6.6` and the Meguviz family ([MeguvizHook](https://github.com/Meguvizarchic/MeguvizHook) / `hook-dsl`, [DexMeguviz](https://github.com/Meguvizarchic/DexMeguviz), [MeguvizRef](https://github.com/Meguvizarchic/MeguvizRef), [MeguvizUI](https://github.com/Meguvizarchic/MeguvizUI), [MeguvizAndroid](https://github.com/Meguvizarchic/MeguvizAndroid), [MeguvizDrawable](https://github.com/Meguvizarchic/MeguvizDrawable), [MeguvizMemory](https://github.com/Meguvizarchic/MeguvizMemory)): the engine provides materials, floating bars, pager and controls, while the Meguviz family owns hook dispatch and hot reload, QueryIR DEX resolution, view and Drawable lifecycles, window insets, reflection and managed memory domains.
 
 ---
 
@@ -90,10 +101,10 @@ MIUI / HyperOS and ColorOS are handled by dedicated branches; other systems use 
 
 | Item | Description |
 |:---|:---|
-| **System** | Android 14 or later (`minSdk 34`) |
+| **System** | Android 12 – 18 (`minSdk 31`, adapted for Android 17 with forward compatibility for Android 18 / API 38) |
 | **Framework** | Any framework implementing [libxposed](https://github.com/libxposed) **API 101**; **API 102** additionally supports hot reload |
 | **Scope** | At least the **System UI** scope (`com.android.systemui`) must be enabled |
-| **Adaptation** | Primarily covers MIUI / HyperOS and ColorOS; other ROMs use the generic path |
+| **Adaptation** | Primarily covers MIUI / HyperOS (incl. HyperOS 4) and ColorOS (incl. ColorOS 17); other ROMs use the generic AOSP path |
 
 > [!NOTE]
 > With an API 101-only framework, hooks and settings hot-update still work, but after the module APK is updated you need to restart System UI (or reboot the phone if the system framework scope is enabled). API 102 hot-reloads automatically, so a restart is usually unnecessary.
@@ -132,7 +143,7 @@ flowchart TD
 
 ## Build
 
-Requires **JDK 21** and **Android SDK Platform 37.2**.
+Requires **JDK 25** and **Android SDK Platform 37.2**.
 
 ```bash
 git clone https://github.com/jichuo1/SplashScreenAdvanced.git
@@ -172,8 +183,9 @@ This project is based on [GSWXXN/RestoreSplashScreen](https://github.com/GSWXXN/
 Main changes compared to upstream:
 
 - Module package name and project identity changed to `com.SplashScreenAdvanced.xposedmodule`
-- Exception isolation in the hook layer, reflection caches, memory and thread-safety fixes
-- Settings UI reorganized into horizontal dock pages and rebuilt on the Lumen engine and the Meguviz family; icon loading, start-up and page switching optimized
+- Exception isolation in the hook layer, reflection caches, QueryIR DEX resolution, memory and thread-safety fixes, plus Android 16 QPR2+ / 17 / 18 compatibility
+- Icon quality enhancement engine (real-time GPU AGSL / CPU EEDI + 2× SSAA + FXAA + AMD CAS and offline ncnn/Vulkan Waifu2x cache) plus HyperOS 4 baked-stroke removal
+- Settings UI reorganized into horizontal dock pages and rebuilt on the Lumen `1.6.6` engine and the Meguviz family; icon loading, start-up and page switching optimized
 - Release pipeline moved to GitHub Actions with Environment Secrets signing
 
 The original author's personal branding assets, community links and donation information have been removed, as they point to the original author rather than to this project.
@@ -188,11 +200,11 @@ The original author's personal branding assets, community links and donation inf
 | [MeguvizRef](https://github.com/Meguvizarchic/MeguvizRef) | Runtime reflection and member resolution |
 | [MeguvizUI](https://github.com/Meguvizarchic/MeguvizUI) | Native View identity and lifecycle |
 | [MeguvizAndroid](https://github.com/Meguvizarchic/MeguvizAndroid) | Window sessions, insets and frame scheduling |
-| [MeguvizDrawable](https://github.com/Meguvizarchic/MeguvizDrawable) | Drawable ownership and release |
-| [DexKit](https://github.com/LuckyPray/DexKit) | Host class lookup |
-| [BetterAndroid](https://github.com/BetterAndroid/BetterAndroid) | Android system extensions |
-| [Koin](https://github.com/InsertKoinIO/koin) | Dependency injection |
-| [ncnn](https://github.com/Tencent/ncnn) | Super-resolution inference for the quality enhancement |
+| [MeguvizDrawable](https://github.com/Meguvizarchic/MeguvizDrawable) | Drawable ownership, FlightCache, and release |
+| [MeguvizHook](https://github.com/Meguvizarchic/MeguvizHook) | Hook DSL dispatch and libxposed API 101/102 dual-backend hot reload |
+| [DexMeguviz](https://github.com/Meguvizarchic/DexMeguviz) | QueryIR host DEX class lookup |
+| [MeguvizMemory](https://github.com/Meguvizarchic/MeguvizMemory) | Managed memory domains, pressure observer, and fair-memory coordination |
+| [ncnn](https://github.com/Tencent/ncnn) | Vulkan / CPU inference engine for the offline super-resolution cache |
 | [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) | Super-resolution model (from waifu2x) |
 | [Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist) | App list retrieval approach |
 | [MiuiHome_R](https://github.com/qqlittleice/MiuiHome_R) | Backup & restore logic reference |
